@@ -1,3 +1,9 @@
+# 2つ目以降のプロジェクトは ws・consts・user（clasp login --user で登録した名前）で切り替える
+# 例: make deploy ws=workspace_private consts=files/consts_private.js user=private
+ws ?= workspace
+consts ?= files/consts.js
+user ?= default
+
 help: ## print this message
 	@echo ""
 	@echo "Command list:"
@@ -12,17 +18,18 @@ prepare: ## prepare for local development environment
 login: ## login to google for clasp
 	clasp login
 
-clone: ## clone google apps script project  ## clone id={script_id}
-	rm -rf workspace/*.js
-	rm -rf workspace/*.gs
-	rm -rf workspace/*.json
-	rm -rf workspace/.clasp.json
-	cd workspace && clasp clone ${id}
+clone: ## clone google apps script project  ## clone id={script_id} [ws={dir}] [user={name}]
+	mkdir -p $(ws)
+	rm -rf $(ws)/*.js
+	rm -rf $(ws)/*.gs
+	rm -rf $(ws)/*.json
+	rm -rf $(ws)/.clasp.json
+	cd $(ws) && clasp --user $(user) clone ${id}
 
-deploy: ## deploy google apps script project
-	cp files/libs.js workspace/libs.js
-	cp files/consts.js workspace/consts.js
-	cp files/main.js workspace/main.js
-	cp files/processSourceEvents.js workspace/processSourceEvents.js
-	cp files/deleteOrphanedEvents.js workspace/deleteOrphanedEvents.js
-	cd workspace && clasp push
+deploy: ## deploy google apps script project  ## deploy [ws={dir}] [consts={file}] [user={name}]
+	cp files/libs.js $(ws)/libs.js
+	cp $(consts) $(ws)/consts.js
+	cp files/main.js $(ws)/main.js
+	cp files/processSourceEvents.js $(ws)/processSourceEvents.js
+	cp files/deleteOrphanedEvents.js $(ws)/deleteOrphanedEvents.js
+	cd $(ws) && clasp --user $(user) push

@@ -8,16 +8,21 @@
 // - KEY_EMAIL_PAIRS
 // - SYNC_DAYS
 // - PRIVATE_PLAN
+// - FREE_BUSY_KEYS
+//
+// ※ 変数名と実際の役割が逆になっているので注意。
+//   SOURCE_CALENDAR_KEY が予定を書き込む側、DEST_CALENDAR_KEYS が予定を読み取る側。
+// ※ 同じメールアドレスには、すべてのプロジェクトで同じKeyを使うこと（同期のループ防止に使うため）。
 //=============================================================================
 
 /**
- * 同期元のカレンダーKey
+ * 予定を書き込むカレンダーのKey（変数名はSOURCEだが、実際は書き込み先）
  * @type {string}
  */
 const SOURCE_CALENDAR_KEY = 'sample01';
 
 /**
- * 同期先のカレンダーKey
+ * 予定を読み取るカレンダーのKey（変数名はDESTだが、実際は読み取り元。複数指定可能）
  * @type {string[]}
  */
 const DEST_CALENDAR_KEYS = ['sample02', 'sample03'];
@@ -35,6 +40,14 @@ const SYNC_DAYS = 30;
  * @type {boolean}
  */
 const PRIVATE_PLAN = true;
+
+/**
+ * 空き時間情報のみ共有されているカレンダーのKey
+ * ここに含めたカレンダーは、予定のタイトルを使わず、予定ありの時間帯だけで同期する。
+ * 高度なサービスのCalendar API（Calendar）を有効にしておく必要がある。
+ * @type {string[]}
+ */
+const FREE_BUSY_KEYS = [];
 
 /**
  * KeyとEmailのマッピング配列
