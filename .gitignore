@@ -1,4 +1,3 @@
-consts_?.js
-consts_?.gs
-workspace/
-workspace/*
+consts_*.js
+consts_*.gs
+workspace*/

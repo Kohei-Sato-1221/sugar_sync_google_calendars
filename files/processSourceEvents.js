@@ -2,18 +2,16 @@
  * 同期元のカレンダーに存在するが、同期先に存在しない予定を作成します。
  */
 function processSourceEvents(sourceCalendarEmails, destCalendar, privatePlan, startTime, endTime) {
-  const myEmail = Session.getActiveUser().getEmail(); // スクリプト実行者のメールアドレスを取得
-  const myKey = getKeyByEmail(myEmail);
+  const destKey = getKeyByEmail(destCalendar.getId()); // 同期先カレンダーのKey
   sourceCalendarEmails.forEach(sourceCalendarEmail => {
-    const sourceCalendar = CalendarApp.getCalendarById(sourceCalendarEmail);
-    if (!sourceCalendar) {
+    const events = getSourceEvents(sourceCalendarEmail, destCalendar, startTime, endTime);
+    if (!events) {
       return;
     }
     const sourceKey = getKeyByEmail(sourceCalendarEmail);
-    const events = sourceCalendar.getEvents(startTime, endTime);
 
     events.forEach(event => {
-      if (isExcludedEvent(event, myKey)) {
+      if (isExcludedEvent(event, destKey)) {
         return;
       }
       
