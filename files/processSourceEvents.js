@@ -61,10 +61,12 @@ function processSourceEvents(sourceCalendarEmails, destCalendar, privatePlan, st
       });
 
       if (!sameTimeEventExists) {
-        destCalendar.createEvent(newTitle, eventStartTime, eventEndTime, {
+        const createdEvent = destCalendar.createEvent(newTitle, eventStartTime, eventEndTime, {
           description: newDescription,
           visibility: privatePlan ? CalendarApp.Visibility.PRIVATE : CalendarApp.Visibility.PUBLIC
         });
+        // カレンダーのデフォルトの通知が付くため、すべて外す
+        createdEvent.removeAllReminders();
         Logger.log(`Created event: ${newTitle} from ${eventStartTime} to ${eventEndTime} on calendar: ${destCalendar.getId()}`);
       } else if (sameTimeEventExists) {
         // 同じ時間帯の予定が既に存在するためスキップ
