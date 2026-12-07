@@ -31,3 +31,27 @@ function syncCalendarEvents() {
   // 同期元から削除されたイベントを同期先から削除する
   deleteOrphanedEvents(sourceCalendarEmails, destCalendar, PRIVATE_PLAN, startDate, endDate);
 }
+
+//=============================================================================
+//  removeRemindersFromSyncedEvents 同期済みの予定から通知をすべて外す
+//  ※ 通知を外す前に作成された予定のために、エディタから一度だけ手動で実行する。
+//=============================================================================
+function removeRemindersFromSyncedEvents() {
+  const destCalendar = CalendarApp.getCalendarById(getEmailByKey(SOURCE_CALENDAR_KEY));
+
+  const startDate = new Date();
+  startDate.setHours(0, 0, 0, 0);
+
+  const endDate = new Date();
+  endDate.setDate(endDate.getDate() + SYNC_DAYS);
+  endDate.setHours(23, 59, 59, 999);
+
+  let count = 0;
+  destCalendar.getEvents(startDate, endDate).forEach(event => {
+    if (event.getTitle().endsWith('_synced')) {
+      event.removeAllReminders();
+      count++;
+    }
+  });
+  Logger.log(`Removed reminders from ${count} synced events.`);
+}
